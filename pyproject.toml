@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "thony-controller-fix"
+version = "0.2.0"
+description = "Diagnose and compensate Xbox controller stick drift (software fallback + hardware research)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Thony Controller Fix contributors" }]
+keywords = ["xbox", "controller", "drift", "deadzone", "xinput", "gip"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Topic :: Games/Entertainment",
+]
+dependencies = ["pyusb>=1.2.1"]
+
+[project.optional-dependencies]
+virtual-controller = ["vgamepad>=0.1.0"]
+gui = ["PySide6>=6.7"]
+hardware = ["pyusb>=1.2.1", "libusb-package>=1.0.1"]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "hypothesis>=6",
+    "ruff>=0.5",
+    "mypy>=1.10",
+    "pywinusb>=0.4; sys_platform == 'win32'",
+]
+
+[project.scripts]
+thony-controller-fix = "controller_fix.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/controller_fix"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src", "."]
+markers = ["hardware: requires a physically connected controller"]
+
+[tool.coverage.run]
+source = ["controller_fix"]
+branch = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+extend-exclude = ["research", "dist", "build", "backups", "captures"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["usb.*", "libusb_package.*", "vgamepad.*"]
+ignore_missing_imports = true

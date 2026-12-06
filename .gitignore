@@ -1,0 +1,41 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+build/
+dist/
+*.spec
+backups/*.bin
+captures/*.pcapng
+captures/*.pcap
+!backups/.gitkeep
+!captures/.gitkeep
+
+# Generated diagnostics exports
+diagnostics/*.txt
+
+# Bundled third-party installers are downloaded on demand, not redistributed
+installer/*.exe
+
+# OS / editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+.idea/
+.vscode/
+
+# Third-party reference clones (not redistributed)
+research/
+
+# Android local signing secrets
+android/keystore.jks
+android/keystore.properties
+android/local.properties
